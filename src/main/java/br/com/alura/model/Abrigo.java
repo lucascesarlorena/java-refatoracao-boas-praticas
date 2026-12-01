@@ -5,6 +5,9 @@ public class Abrigo {
     private String telefone;
     private String email;
     private Long id;
+    private Pet[] pets;
+
+    public Abrigo() {}
 
     public Abrigo(String nome, String telefone, String email) {
         this.nome = nome;
@@ -18,5 +21,17 @@ public class Abrigo {
 
     public Long getId() {
         return id;
+    }
+
+    public String getTelefone() {
+        return telefone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public Pet[] getPets() {
+        return pets;
     }
 }
