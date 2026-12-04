@@ -34,7 +34,7 @@ public class AbrigoServiceTest {
         when(response.body()).thenReturn("[{"+abrigo.toString()+"}]");
         when(client.dispararRequisicaoGet(anyString())).thenReturn(response);
 
-        abrigoService.listarAbrigo();
+        abrigoService.listarAbrigos();
 
         String[] lines = baos.toString().split(System.lineSeparator());
         String actualAbrigosCadastrados = lines[0];
