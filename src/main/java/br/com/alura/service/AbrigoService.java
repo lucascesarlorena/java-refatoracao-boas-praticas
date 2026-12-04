@@ -2,10 +2,7 @@ package br.com.alura.service;
 
 import br.com.alura.client.ClientHttpConfiguration;
 import br.com.alura.model.Abrigo;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
@@ -27,13 +24,18 @@ public class AbrigoService {
         String uri = "http://localhost:8080/abrigos";
         HttpResponse<String> response = client.dispararRequisicaoGet(uri);
         String responseBody = response.body();
-
         Abrigo[] abrigos = new ObjectMapper().readValue(responseBody, Abrigo[].class);
         List<Abrigo> abrigoList =Arrays.stream(abrigos).toList();
 
-
+        if(abrigoList.isEmpty()){
+            System.out.println("Nenhum abrigo cadastrado.");
+        }else {
+            mostrarAbrigo(abrigoList);
+        }
+    }
+    public void mostrarAbrigo(List<Abrigo> abrigos){
         System.out.println("Abrigos cadastrados:");
-        for (Abrigo abrigo : abrigoList) {
+        for (Abrigo abrigo : abrigos) {
             long id = abrigo.getId();
             String nome = abrigo.getNome();
             System.out.println(id +" - " +nome);
